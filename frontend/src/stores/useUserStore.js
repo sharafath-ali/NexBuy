@@ -25,8 +25,7 @@ export const useUserStore = create((set, get) => ({
 
     } catch (error) {
       set({ loading: false })
-      toast.error(error.response.data.message || 'Something went wrong')
-      throw error
+      toast.error(error.response?.data?.message || 'Something went wrong')
     }
   },
 
@@ -38,8 +37,7 @@ export const useUserStore = create((set, get) => ({
       toast.success('Login successful')
     } catch (error) {
       set({ loading: false })
-      toast.error(error.response.data.message || 'Something went wrong')
-      throw error
+      toast.error(error.response?.data?.message || 'Something went wrong')
     }
   },
 
@@ -49,8 +47,7 @@ export const useUserStore = create((set, get) => ({
       set({ user: null })
       toast.success('Logout successful')
     } catch (error) {
-      toast.error(error.response.data.message || 'error logging out')
-      throw error
+      toast.error(error.response?.data?.message || 'error logging out')
     }
   },
 
@@ -61,7 +58,6 @@ export const useUserStore = create((set, get) => ({
       set({ user: response.data.user, checkingAuth: false })
     } catch (error) {
       set({ checkingAuth: false, user: null })
-      throw error
     }
   },
 

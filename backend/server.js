@@ -38,7 +38,11 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-app.listen(Port, () => {
-  console.log(`Server is running on 'http://localhost:${Port}'`);
-  connectDB()
-});
+if (process.env.NODE_ENV !== "test") {
+  app.listen(Port, () => {
+    console.log(`Server is running on 'http://localhost:${Port}'`);
+    connectDB()
+  });
+}
+
+export default app;

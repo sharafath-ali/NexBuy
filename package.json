@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "nodemon backend/server.js",
     "start": "node backend/server.js",
-    "build": "npm install && npm install --prefix frontend && npm run build --prefix frontend" 
+    "build": "npm install && npm install --prefix frontend && npm run build --prefix frontend",
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test:frontend": "npm run test --prefix frontend"
   },
   "keywords": [],
   "author": "",
@@ -20,12 +22,15 @@
     "express": "^4.21.1",
     "ioredis": "^5.4.1",
     "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.11.0",
     "mongoose": "^8.8.2",
-    "stripe": "^17.3.1",
-    "mongodb": "^6.11.0"
+    "stripe": "^17.3.1"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
+    "jest": "^30.3.0",
     "morgan": "^1.10.0",
-    "nodemon": "^3.1.7"
+    "nodemon": "^3.1.7",
+    "supertest": "^7.2.2"
   }
 }
